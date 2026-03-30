@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "User's full name" },
+        "email": { "type": "string", "format": "email", "description": "User's email address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Account creation timestamp" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "Startup": {
+      "title": "Startup",
+      "description": "Startup profile details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner's UID" },
+        "name": { "type": "string", "description": "Startup name" },
+        "description": { "type": "string", "description": "Startup description" },
+        "industry": { "type": "string", "description": "Industry (EdTech, FinTech, etc.)" },
+        "stage": { "type": "string", "enum": ["idea", "MVP", "growth"], "description": "Current stage" },
+        "targetMarket": { "type": "string", "description": "Target market" },
+        "businessModel": { "type": "string", "description": "Business model" },
+        "goals": { "type": "string", "description": "Startup goals" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["userId", "name", "industry", "stage"]
+    },
+    "ProgressUpdate": {
+      "title": "ProgressUpdate",
+      "description": "Weekly progress update",
+      "type": "object",
+      "properties": {
+        "startupId": { "type": "string", "description": "Startup ID" },
+        "week": { "type": "string", "format": "date", "description": "Week of update" },
+        "goals": { "type": "string", "description": "Goals for the week" },
+        "completedTasks": { "type": "string", "description": "Tasks completed" },
+        "blockers": { "type": "string", "description": "Problems faced" },
+        "revenue": { "type": "number", "description": "Revenue for the week" },
+        "usersCount": { "type": "number", "description": "Number of users" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Submission timestamp" }
+      },
+      "required": ["startupId", "week", "goals"]
+    },
+    "AIFeedback": {
+      "title": "AIFeedback",
+      "description": "AI generated feedback or analysis",
+      "type": "object",
+      "properties": {
+        "startupId": { "type": "string", "description": "Startup ID" },
+        "feedbackType": { "type": "string", "enum": ["idea_analysis", "weekly_feedback"], "description": "Type of feedback" },
+        "content": { "type": "string", "description": "Feedback content (JSON string)" },
+        "score": { "type": "number", "description": "AI score (0-100)" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Generation timestamp" }
+      },
+      "required": ["startupId", "feedbackType", "content"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Startup match result",
+      "type": "object",
+      "properties": {
+        "startup1": { "type": "string", "description": "First startup ID" },
+        "startup2": { "type": "string", "description": "Second startup ID" },
+        "matchScore": { "type": "number", "description": "Match score (0-100)" },
+        "reason": { "type": "string", "description": "Reason for match" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Match timestamp" }
+      },
+      "required": ["startup1", "startup2", "matchScore"]
+    },
+    "CollaborationRequest": {
+      "title": "CollaborationRequest",
+      "description": "Request to collaborate",
+      "type": "object",
+      "properties": {
+        "senderStartupId": { "type": "string", "description": "Sender startup ID" },
+        "receiverStartupId": { "type": "string", "description": "Receiver startup ID" },
+        "message": { "type": "string", "description": "Collaboration message" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"], "description": "Request status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Request timestamp" }
+      },
+      "required": ["senderStartupId", "receiverStartupId", "status"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Startup task",
+      "type": "object",
+      "properties": {
+        "startupId": { "type": "string", "description": "Startup ID" },
+        "title": { "type": "string", "description": "Task title" },
+        "priority": { "type": "string", "enum": ["low", "medium", "high"], "description": "Task priority" },
+        "deadline": { "type": "string", "format": "date", "description": "Task deadline" },
+        "status": { "type": "string", "enum": ["pending", "completed"], "description": "Task status" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Creation timestamp" }
+      },
+      "required": ["startupId", "title", "priority", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/startups/{startupId}": { "schema": "Startup", "description": "Startup profiles" },
+    "/progress_updates/{updateId}": { "schema": "ProgressUpdate", "description": "Weekly progress updates" },
+    "/ai_feedback/{feedbackId}": { "schema": "AIFeedback", "description": "AI feedback records" },
+    "/matches/{matchId}": { "schema": "Match", "description": "Startup matches" },
+    "/collaboration_requests/{requestId}": { "schema": "CollaborationRequest", "description": "Collaboration requests" },
+    "/tasks/{taskId}": { "schema": "Task", "description": "Startup tasks" }
+  }
+}
